@@ -1,0 +1,9 @@
+/build/
+/build-3ds/
+/dist/
+/.vs/
+*.user
+*.suo
+*.3ds
+*.3dsx
+*.cia

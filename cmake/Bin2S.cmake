@@ -1,0 +1,15 @@
+if(NOT DEFINED BIN2S_EXECUTABLE OR NOT DEFINED INPUT_FILE OR NOT DEFINED OUTPUT_FILE)
+    message(FATAL_ERROR "BIN2S_EXECUTABLE, INPUT_FILE, and OUTPUT_FILE are required")
+endif()
+
+execute_process(
+    COMMAND "${BIN2S_EXECUTABLE}" "${INPUT_FILE}"
+    RESULT_VARIABLE result
+    OUTPUT_FILE "${OUTPUT_FILE}"
+)
+
+if(NOT result EQUAL 0)
+    message(FATAL_ERROR "bin2s failed for ${INPUT_FILE}")
+endif()
+
+file(APPEND "${OUTPUT_FILE}" "\n")
